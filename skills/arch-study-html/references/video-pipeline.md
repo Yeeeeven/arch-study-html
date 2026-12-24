@@ -26,19 +26,19 @@
 & $PY $FETCH doctor
 
 # 普通讲座 / 播客
-& $PY $FETCH "<视频链接>"
+& $PY $FETCH fetch "<视频链接>"
 
 # 理工科 / 代码 / 电路 / PPT 课程（强推荐提取关键帧）
-& $PY $FETCH "<视频链接>" --visual
+& $PY $FETCH fetch "<视频链接>" --visual
 
 # 仅提取字幕 / 强制刷新 / 重抽关键帧
-& $PY $FETCH "<视频链接>" --subtitle-only
-& $PY $FETCH "<视频链接>" --refresh
-& $PY $FETCH "<视频链接>" --refresh-visual --max-gap 60
+& $PY $FETCH fetch "<视频链接>" --subtitle-only
+& $PY $FETCH fetch "<视频链接>" --refresh
+& $PY $FETCH fetch "<视频链接>" --refresh-visual --max-gap 60
 
 # Gemini 多模态（先估算）
 & $PY $FETCH estimate "<视频链接>"
-& $PY $FETCH "<视频链接>" --engine gemini --fps 0.5 --resolution low
+& $PY $FETCH fetch "<视频链接>" --engine gemini --fps 0.5 --resolution low
 
 # B 站扫码登录与缓存管理
 & $PY $FETCH login-bili --timeout 180
