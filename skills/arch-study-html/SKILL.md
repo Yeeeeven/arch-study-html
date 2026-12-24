@@ -32,7 +32,7 @@ description: >-
 3. **可点击内部 SVG 框图 + 深浅主题通吃的原理图**：
    - 每个子页开头放一个 `## 0X <模块/章节名>内部框图（点击方块看详情）`，内用标准 3 反引号 ```` ```svg ````（严禁 4 反引号或双反引号！）。
    - 每个方块用 `<a href="#panel-X">` 包裹，点击直接滚到下方对应章节。
-   - 真题明确要求「画出电路图 / 波形图 / 控制框图」时，用**浅色纸张底卡 SVG**（`fill="#fffdf8" stroke="#d5c7b2"`）画在对应章节正文里，保证深/浅主题都清晰可读。
+   - **公式必配原理图（理工/硬件类铁律）**：零基础学习时，每个核心公式旁边尽量紧挨着一张**浅色纸张底卡 SVG 原理图**（`fill="#fffdf8" stroke="#d5c7b2"`），直观标出每个变量（如 $V_{\text{in}}, V_{OR}, A_e, C_{gs}$）对应哪根线或器件。
    - **SVG 字符与角标规范**：图内变量一律用 `<tspan>` 做真上下标与斜体变量（如 `<tspan font-style="italic">V</tspan><tspan dy="2.5" font-size="8">o</tspan><tspan dy="-2.5">`），不用扁平 ASCII（如 `Vs`、`iL`、`Vo*`）；符号用规范 `≈`、`−`、`·`，辅助小字号不低于 `10.2` 且加粗 `font-weight="600"`。
    - 时序图严格按**真实物理时间先后顺序**排布。
 4. **数学公式必须用 LaTeX（Temml MathML），范围禁用双半角 `~`**：
@@ -103,4 +103,4 @@ node "<本技能目录>/scripts/enhance-arch-html.mjs" \
 4. 校验 MathML `<math>` / `<mfrac>` 正常渲染。
 5. 校验注入的内联 `<script id="fn-peek-script">` 通过 `node --check` 且对应 `sha256-` 已写入 CSP `script-src`。
 6. 校验 `links.json` 中引用的每一个 `./配套动画与图解/*.html` 文件真实存在。
-7. 若开启 `--nav`，校验每章底部均含 `<nav class="book-nav">`。
+7. 若开启 `--nav`，校验每章底部均含 `<nav class="book-nav">` 且**逐条核对链接文件真实存在（`TOTAL_BROKEN=0`）**；若曾删除/重命名旧草稿 HTML，必须重跑一次 `--nav`。
