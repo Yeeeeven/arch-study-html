@@ -46,6 +46,46 @@
 
 ---
 
+## 视频模式（`video`）可选环境安装
+
+> 如果只使用 **`arch` 代码精讲** 或 **`review` 文档/试卷复习书** 模式，**不需要安装下列任何 Python 依赖**。
+
+`video` 模式的 3 级流水线按需选装（建议通过环境变量 `CVS_HOME` 指定独立目录，例如 `D:\cn-video-summary`，避免占用系统盘）：
+
+| 层级 | 需要安装什么 | 适用场景 |
+|---|---|---|
+| **基础层（必装，才跑得起 `video`）** | Python 3.10+ 独立 `venv`、`yt-dlp`、`ffmpeg`、`requests`、`pillow`、`imagehash` | 抓字幕直取（B 站 CC/AI、YouTube 等）+ `--visual` 提取去重关键帧 |
+| **本地语音兜底（可选）** | `torch`（CUDA 版）+ `funasr` + `modelscope` | 视频无字幕或平台返回错误字幕时，走免费本地 GPU 语音转文字 |
+| **多模态精读（可选）** | `google-genai` + 环境变量 `GEMINI_API_KEY` | `--engine gemini` 深度读屏与听音 |
+
+### Windows（PowerShell）快速搭建示例
+
+```powershell
+# 1. 创建独立目录与虚拟环境（推荐放 D 盘）
+$env:CVS_HOME = "D:\cn-video-summary"
+python -m venv "$env:CVS_HOME\venv"
+$PY = "$env:CVS_HOME\venv\Scripts\python.exe"
+
+# 2. 安装基础抓取与关键帧依赖
+& $PY -m pip install -U yt-dlp requests pillow imagehash
+# 若本机没有 ffmpeg，可用 winget 安装：
+winget install --id Gyan.FFmpeg -e
+
+# 3. （可选）无字幕本地 GPU 转写
+& $PY -m pip install funasr modelscope
+
+# 4. （可选）Gemini API 多模态分析
+& $PY -m pip install google-genai
+
+# 5. 环境体检（查看 ffmpeg / CUDA / FunASR / B站登录 / 磁盘空间）
+& $PY skills\arch-study-html\scripts\fetch_video.py doctor
+```
+
+- **B 站解锁 AI 字幕（可选）**：运行 `fetch_video.py login-bili --timeout 180` 官方扫码登录，凭据仅保存在本地 `$CVS_HOME\secrets\`，不会入库或回显。
+- **提醒**：部分多 P 视频上平台接口偶尔会返回时长不匹配的串台字幕；如发现 `transcript.txt` 时长异常，可配合 `--visual` 读关键帧，或改用本地 `transcribe.py`（`FunASR`）重转真音频。
+
+---
+
 ## 对话使用示例（直接复制）
 
 ### 1. 代码架构精讲（`arch` 模式）
