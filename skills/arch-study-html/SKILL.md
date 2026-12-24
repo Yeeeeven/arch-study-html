@@ -1,13 +1,13 @@
 ---
-name: embedded-arch-html
+name: arch-study-html
 description: >-
   双模式交互精讲 HTML 生成技能（基于 answer-me-with-html 纸张风 doc 模板）。
-  (1) arch 模式：把嵌入式工程（STM32 / FreeRTOS / 驱动分层 / Bootloader）拆解成可点击总览 + 分模块精讲 + 源码悬停预览弹窗 + 硬件原理图动画。
-  (2) review 模式：把任意学科的复习资料与期末试卷拆解成考点总览 + 分章复习 + 正文重点词标色与 0.75s 悬停解释弹窗（含易错/考法）+ 抽象概念互动动画直达按钮。
-  当用户提到生成交互式架构精讲 HTML、用复习资料和期末试卷做带悬停解释与动画的复习 HTML、或调用 enhance-arch-html.mjs 时激活。
+  (1) arch 模式：把嵌入式/代码工程（STM32 / FreeRTOS / 驱动分层 / Bootloader）拆解成可点击总览 + 分模块精讲 + 源码悬停预览弹窗 + 硬件原理图动画。
+  (2) review 模式：把任意学科的复习资料与期末试卷拆解成零基础书本式考点总览 + 分章复习 + 正文重点词标色与 0.75s 悬停解释弹窗（含易错/考法）+ 互动动画直达按钮。
+  当用户提到 arch-study-html、生成交互式架构精讲 HTML、用复习资料和期末试卷做带悬停解释与动画的复习 HTML、或调用 enhance-arch-html.mjs 时激活。
 ---
 
-# Embedded Arch & Study HTML · 双模式交互精讲 SOP
+# Arch & Study HTML · 双模式交互精讲 SOP
 
 > 目标：用最低的 Token 成本，把**陌生嵌入式工程**或**任意课程复习资料 + 期末试卷**变成一套**一眼看懂、可点击下钻、悬停查解释/源码、抽象处配互动动画**的纯离线 HTML 学习套装。
 
