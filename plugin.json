@@ -1,7 +1,7 @@
 {
   "name": "arch-study-html",
   "displayName": "交互精讲 · Arch & Study HTML",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "license": "MIT",
   "keywords": [
     "architecture",
@@ -10,16 +10,19 @@
     "freertos",
     "study",
     "exam-review",
+    "video-summary",
+    "bilibili",
+    "funasr",
     "book",
     "mathml",
     "html",
     "answer-me-with-html",
     "interactive"
   ],
-  "description": "双模式交互式精讲 HTML 生成插件（arch 源码精讲 + review 零基础书本式学习/期末复习）：总览路线图单击直跳 + --nav 自动上下章翻页条 + 可点击内部 SVG 框图与深浅通吃电路/波形图（<tspan> 真角标）+ Temml MathML 真分式排版 + 按需 C 语言 VS Code 高亮 + 0.75s 延迟可拖动悬停预览浮窗（中文/符号术语、必考/高频/易错标签、真题坑点、跳过 <math> 保护与套娃下钻）。",
+  "description": "三模式交互式精讲 HTML 生成插件（arch 源码精讲 + review 零基础书本式复习 + video 视频/播客抓流转交互复习书）：内置 B站/小宇宙/抖音/小红书 3 级抓取流水线（字幕 -> 本地 GPU FunASR + ffmpeg 关键帧 -> 可选 Gemini 多模态），输出统一走 answer-me-with-html 纸张风 doc 模板 + --nav 书本翻页条 + <tspan> 角标 SVG 电路/框图 + Temml MathML 真分式 + 0.75s 延迟可拖动悬停解释浮窗。",
   "suggestedPrompts": [
     "帮我把这个工程用 arch-study-html 做成一套交互式架构精讲 HTML",
-    "把这份复习资料和期末试卷用 arch-study-html 的 review 模式做成零基础书本式复习 HTML（带翻页条、SVG 电路图、悬停解释和互动动画）",
-    "用 enhance-arch-html.mjs --mode review --nav 给这组 doc 页面加上知识点悬停弹窗、翻页条和动画按钮"
+    "把这份复习资料和期末试卷用 arch-study-html 的 review 模式做成零基础书本式复习 HTML",
+    "帮我用 arch-study-html 的 video 模式扒这个 B站课程视频（带关键帧），直接做成带悬停解释和翻页条的交互复习书"
   ]
 }

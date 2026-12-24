@@ -6,7 +6,11 @@ desktop.ini
 .vscode/
 .idea/
 
-# Temp / scratch
+# Temp / caches / secrets
 *.log
 *.tmp
 node_modules/
+__pycache__/
+*.pyc
+.env
+secrets/
