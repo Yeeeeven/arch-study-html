@@ -35,12 +35,12 @@
 2. **挂载本插件到 Antigravity 插件目录**：
    - **Windows（PowerShell，推荐放 D 盘再用 Junction 挂载）**：
      ```powershell
-     git clone https://github.com/huangyiwen532-coder/arch-study-html.git D:\plugins\arch-study-html
+     git clone https://github.com/Yeeeeven/arch-study-html.git D:\plugins\arch-study-html
      New-Item -ItemType Junction -Path "$env:USERPROFILE\.gemini\config\plugins\arch-study-html" -Target "D:\plugins\arch-study-html"
      ```
    - **macOS / Linux**：
      ```bash
-     git clone https://github.com/huangyiwen532-coder/arch-study-html.git ~/.gemini/config/plugins/arch-study-html
+     git clone https://github.com/Yeeeeven/arch-study-html.git ~/.gemini/config/plugins/arch-study-html
      ```
 3. 重启 Antigravity 开启新会话即可识别 `arch-study-html`。
 
