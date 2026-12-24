@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * enhance-arch-html.mjs (v1.2.0)
+ * enhance-arch-html.mjs (v1.5.0)
  * 为 answer-me-with-html (template: doc) 生成的 HTML 一键注入：
  *   1. VS Code Dark+ C 语言语法高亮（仅当页面含 data-lang="c" 时注入）
  *   2. 淡黄悬停预览弹窗（0.75s 延迟 / 紧贴定位 / 标题栏拖动 / 窗内套娃下钻）
  *      - arch 模式（默认）：仅扫 code / pre.am-code .am-ln，适合源码精讲
  *      - review 模式：同时扫正文/列表/表格（跳过 <math>），支持中文与符号术语、考点标签与易错栏
- *   3. 自动计算并替换精确 CSP sha256 哈希白名单 + MathML 表格防折行样式
- *   4. 可选：--nav 自动注入书本式「← 上一章 / 回目录 / 下一章 →」底部翻页条
+ *   3. 自动计算并替换精确 CSP sha256 哈希白名单 + MathML 表格防折行 + <details class="self-quiz"> 自测样式
+ *   4. 可选：--nav 自动注入书本式「← 上一章 / 回目录 / 下一章 →」底部翻页条（自动跳过 00- 与 99- 打印速查表）
  *   5. 可选：按 links.json 在指定 #panel-X 底部挂配套互动动画直达按钮
  */
 import fs from 'node:fs';
@@ -67,6 +67,9 @@ const PEEK_CSS = `<style id="fn-peek-style">
   math[display="block"] { margin: 10px 0; padding: 8px 12px; border-radius: 8px; background: rgba(180,83,9,0.06); overflow-x: auto; }
   table td math, table th math { white-space: nowrap; font-size: 1.04em; }
   table td, table th { vertical-align: middle; }
+  details.self-quiz { margin: 10px 0; padding: 10px 14px; border-radius: 10px; border: 1px dashed rgba(180,83,9,0.52); background: rgba(180,83,9,0.06); }
+  details.self-quiz summary { cursor: pointer; font-weight: 700; color: #f59e0b; list-style-position: inside; }
+  details.self-quiz[open] summary { margin-bottom: 8px; }
   .fn-peek { border-bottom: 1.5px dashed rgba(220,220,170,0.72); cursor: pointer; border-radius: 3px; transition: background 0.12s; }
   code .fn-peek:hover, pre.am-code .fn-peek:hover { background: rgba(220,220,170,0.18); }
   .fn-peek.pk-prose { border-bottom-color: rgba(180,83,9,0.58); color: inherit; }
@@ -315,7 +318,7 @@ function buildPeekJs(db, runMode) {
 })();`;
 }
 
-const files = fs.readdirSync(outDir).filter(f => /^(?!00-)\d{2}.*\.html$/.test(f)).sort();
+const files = fs.readdirSync(outDir).filter(f => /^(?!00-|99-)\d{2}.*\.html$/.test(f)).sort();
 let peekJs = null, peekHash = null;
 if (symbolDb) {
   peekJs = buildPeekJs(symbolDb, mode);

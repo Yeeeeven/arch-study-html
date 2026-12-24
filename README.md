@@ -1,4 +1,4 @@
-# Arch & Study HTML（三模式交互精讲 · v1.4.0）
+# Arch & Study HTML（三模式交互精讲 · v1.5.0）
 
 基于 [QingYunA/answer-me-with-html](https://github.com/QingYunA/answer-me-with-html)（`template: doc`, `theme: paper`）的 Antigravity 上层增强插件，并已合并原 `cn-video-summary` 的音视频抓取流水线。
 
@@ -21,6 +21,7 @@
   1. 字幕直取（B 站 CC/AI 字幕 / `yt-dlp`）；
   2. 本地免费 GPU `FunASR` 转录 + `ffmpeg` 场景切分去重关键帧（`--visual`）；
   3. 可选 Gemini API 多模态精读（`--engine gemini`）。
+- **闭卷验收与一页 A4 速查**：支持 `<details class="self-quiz">` 折叠自测卡与 `99-考前一页A4速查.html`（`@media print` 打印排版，`--nav` 自动跳过 `99-` 前缀）；证据按可信度分级，AI 补充标 `[补充]`。
 - **IDE 级悬停浮窗（`enhance-arch-html.mjs`）**：
   - 按需注入 VS Code Dark+ C 语言高亮；
   - 淡黄浮窗：**0.75 秒弹出 / 单击固定 / 标题栏拖动 / 窗内虚线词继续下钻**；
