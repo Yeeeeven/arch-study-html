@@ -1,4 +1,4 @@
-# Arch & Study HTML（三模式交互精讲 · v1.6.0）
+# Arch & Study HTML（三模式交互精讲 · v1.7.0）
 
 基于 [QingYunA/answer-me-with-html](https://github.com/QingYunA/answer-me-with-html)（`template: doc`, `theme: paper`）的 Antigravity 上层增强插件，并已合并原 `cn-video-summary` 的音视频抓取流水线。
 
@@ -21,7 +21,7 @@
   1. 字幕直取（B 站 CC/AI 字幕 / `yt-dlp`）；
   2. 本地免费 GPU `FunASR` 转录 + `ffmpeg` 场景切分去重关键帧（`--visual`）；
   3. 可选 Gemini API 多模态精读（`--engine gemini`）。
-- **闭卷验收、语音抽背与一页 A4 速查**：支持开工先定目标与计划（不排通宵）、`有据 / 孤证 / 漏划` 重点交叉核对与 `[未核]` 标注、`<details class="self-quiz">` 折叠自测卡、可选页内作答复制回贴批改与回填、可选 `语音抽背提示词.txt`（豆包等语音 App 连麦抽背），以及 `99-考前一页A4速查.html`（`@media print` 打印排版，`--nav` 自动跳过 `99-` 前缀）。
+- **闭卷验收、计算专项、语音抽背与一页 A4 速查**：支持开工先定目标与计划（不排通宵）、`有据 / 孤证 / 漏划` 重点交叉核对与 `[未核]` 标注、全套统一 sticky 胶囊导航（打印自动隐藏）、独立 `0X-计算题专项训练.html`（步骤作答框 + `localStorage` 草稿 + 不剧透分步提示 + 一键复制回贴批改，数值先脚本验算）、`<details class="self-quiz">` 折叠自测卡、可选 `语音抽背提示词.txt`，以及 `99-考前一页A4速查.html`（`@media print` 打印排版，`--nav` 自动跳过 `99-` 前缀）。
 - **IDE 级悬停浮窗（`enhance-arch-html.mjs`）**：
   - 按需注入 VS Code Dark+ C 语言高亮；
   - 淡黄浮窗：**0.75 秒弹出 / 单击固定 / 标题栏拖动 / 窗内虚线词继续下钻**；
