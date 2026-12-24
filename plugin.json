@@ -1,0 +1,25 @@
+{
+  "name": "embedded-arch-html",
+  "displayName": "交互精讲 · Embedded Arch & Study HTML",
+  "version": "1.2.1",
+  "license": "MIT",
+  "keywords": [
+    "embedded",
+    "stm32",
+    "freertos",
+    "architecture",
+    "study",
+    "exam-review",
+    "book",
+    "mathml",
+    "html",
+    "answer-me-with-html",
+    "interactive"
+  ],
+  "description": "双模式交互式精讲 HTML 生成插件（arch 源码精讲 + review 零基础书本式学习/期末复习）：总览路线图单击直跳 + --nav 自动上下章翻页条 + 可点击内部 SVG 框图与深浅通吃电路/波形图 + Temml MathML 真分式排版 + 按需 C 语言 VS Code 高亮 + 0.75s 延迟可拖动悬停预览浮窗（中文/符号术语、必考/高频/易错标签、真题坑点、跳过 <math> 保护与套娃下钻）。",
+  "suggestedPrompts": [
+    "帮我把这个 STM32 工程用 embedded-arch-html 做成一套交互式架构精讲 HTML",
+    "把这份复习资料和期末试卷用 review 模式做成零基础书本式复习 HTML（带翻页条、SVG 电路图、悬停解释和互动动画）",
+    "用 enhance-arch-html.mjs --mode review --nav 给这组 doc 页面加上知识点悬停弹窗、翻页条和动画按钮"
+  ]
+}
