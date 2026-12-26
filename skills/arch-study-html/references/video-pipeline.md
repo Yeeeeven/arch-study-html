@@ -49,5 +49,7 @@
 
 ## 与 `review` 模式的无缝衔接
 1. 解析 `fetch_video.py` 返回的 JSON，拿到 `transcript_path` 与 `frames_manifest_path`。
-2. 关键帧 `frame_count <= 8` 时主对话直接 `read_file`；若 `> 8` 则派发子代理批量读图并返回纯文字 + `[MM:SS]` 对应关系。
-3. **不要只吐一篇干巴巴的 Markdown 总结**：把真实转录 + 关键帧知识点按章节拆成 `00-全书目录与考点地图.html` + `01~0N` 交互式 `doc` 页面（带 Temml MathML 真分式、SVG 原理图/框图、`concepts.json` 0.75s 悬停解释与易错栏、互动动画、`--nav` 翻页条），并附上关键帧时间戳。
+2. **多 P 字幕真伪校验（必做）**：抓完字幕后必须抽查首尾内容与总时长；若遇 B 站 AI 字幕串台或垃圾广告，立即改用本地 GPU `transcribe.py`（`FunASR`）重转真音频。
+3. **优先直接嵌入 1080p 原片关键帧**：凡涉及原理图、电路图、芯片手册波形/时序表、PPT 板书，默认优先抽取高清原片帧（可跑 `--visual`，或按 `[MM:SS]` 用 `yt-dlp -g` + `ffmpeg -ss ... -q:v 2` 直截 1080p 帧；若 Cookie 异常可无 Cookie 直拉公开流），通过 `am.mjs` 自动 base64 内嵌进离线 HTML。**严禁用简化 SVG 方块替代视频里现成的清晰原理图**；手绘 SVG 仅用于章节顶部 `## A` 可点击导航框图与互动模拟器。
+4. 关键帧 `frame_count <= 8` 时主对话直接 `read_file`；若 `> 8` 则派发子代理批量读图并返回纯文字 + `[MM:SS]` 对应关系。
+5. **不要只吐一篇干巴巴的 Markdown 总结**：把真实转录 + 高清关键帧拆成 `00-全书目录与考点地图.html` + `01~0N` 交互式 `doc` 页面（带 Temml MathML 真分式、`concepts.json` 0.75s 悬停解释、`steps` 图+代码联动步进器、`ask` 页内点选抽测、互动动画、`--nav` 翻页条），并配套 **`98-全模块蓝图速查墙.html`**（`sheet` + `blueprint`）、**`99-考前一页A4速查.html/.pdf`**；难点章节可额外用 `am video --theme 3b1b` 配合 D 盘 venv 的 `edge-tts`（`zh-CN-YunxiNeural` + 重试）+ `ffmpeg` 生成带章节条跳转的讲解短视频及可选 `--mp4`。
