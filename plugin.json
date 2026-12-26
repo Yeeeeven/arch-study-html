@@ -1,7 +1,7 @@
 {
   "name": "arch-study-html",
   "displayName": "交互精讲 · Arch & Study HTML",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "license": "MIT",
   "keywords": [
     "architecture",
@@ -23,6 +23,7 @@
   "suggestedPrompts": [
     "帮我把这个工程用 arch-study-html 做成一套交互式架构精讲 HTML",
     "把这份复习资料和期末试卷用 arch-study-html 的 review 模式做成零基础书本式复习 HTML",
-    "帮我用 arch-study-html 的 video 模式扒这个 B站课程视频（带关键帧），直接做成带悬停解释和翻页条的交互复习书"
+    "帮我用 arch-study-html 的 video 模式扒这个 B站课程视频（带关键帧），直接做成带悬停解释和翻页条的交互复习书",
+    "开启 arch-study-html 的 0 基础模式，把这一章拆到最细并多出几段 3b1b 配音讲解短视频"
   ]
 }

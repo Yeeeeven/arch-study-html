@@ -1,4 +1,4 @@
-# Arch & Study HTML（三模式交互精讲 · v1.8.0）
+# Arch & Study HTML（三模式交互精讲 · v1.9.0）
 
 基于 [QingYunA/answer-me-with-html](https://github.com/QingYunA/answer-me-with-html)（`template: doc`, `theme: paper`）的 Antigravity 上层增强插件，并已合并原 `cn-video-summary` 的音视频抓取流水线。
 
@@ -6,6 +6,7 @@
 - **`arch` 模式（代码架构精讲）**：拆解陌生工程源码（STM32 / FreeRTOS / 外设驱动分层 / Bootloader）。
 - **`review` 模式（零基础学习 / 期末复习书）**：把复习资料、PPT 和期末试卷做成**像书一样可逐章翻阅的离线交互教材**。
 - **`video` 模式（视频 / 播客 → 交互复习书）**：输入 B 站 / 小宇宙 / 抖音 / 小红书 / YouTube 等链接或 BV 号，先经 3 级流水线抓字幕/转写/关键帧，再直接编译成带悬停解释、真分式公式、翻页条与动画的离线复习书。
+- **`zero-base` 叠加开关（0 基础精讲模式 · 默认关闭）**：**仅在用户明确说出「0 基础模式 / 讲非常细 / 多出讲解视频 / zero-base」时开启**。开启后零跳跃拆解每个前置概念、每章生成多段 1–2 分钟的 `3b1b` 配音讲解短视频（先出齐网页播放器，`.mp4` 按需压制），配齐 `steps`/`annot`/`ask` 与蓝图墙，并先交付第 1 章切片验收节奏。
 
 > **前置依赖**：
 > 1. 必选：本仓库不包含 `answer-me-with-html` 源码，仅调用本机已安装的 `am.mjs`。请先安装 [QingYunA/answer-me-with-html](https://github.com/QingYunA/answer-me-with-html)（需 Node.js 20+）。
